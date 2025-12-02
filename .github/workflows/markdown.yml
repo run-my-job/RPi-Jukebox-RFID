@@ -1,29 +1,17 @@
 name: Markdown Linting
 
-on:
-  push:
-    branches-ignore:
-        - 'future3/**'
-    paths:
-        - '**.md'
-  pull_request:
-    branches:
-        - develop
-        - master
-    paths:
-        - '**.md'
-
+on: push
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-    - name: Linting markdown
-      uses: DavidAnson/markdownlint-cli2-action@v20
-      with:
-        config: .markdownlint-cli2.yaml
+      - name: Linting markdown
+        uses: DavidAnson/markdownlint-cli2-action@v20
+        with:
+          config: .markdownlint-cli2.yaml
       #continue-on-error: true

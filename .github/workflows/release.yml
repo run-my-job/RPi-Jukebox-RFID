@@ -1,15 +1,11 @@
 name: Release
 
-on:
-  push:
-    branches:
-      - 'master'
-
+on: push
 jobs:
 
   check:
     if: ${{ github.repository_owner == 'MiczFlor' }}
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     outputs:
       tag_name: ${{ steps.vars.outputs.tag_name }}
@@ -69,7 +65,7 @@ jobs:
   release:
     needs: [check]
     if: ${{ needs.check.outputs.check_abort == 'false' }}
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     concurrency:
       group: ${{ needs.check.outputs.tag_name }}
@@ -86,7 +82,8 @@ jobs:
           body: "Automated Release for ${{ needs.check.outputs.tag_name }}"
           makeLatest: ${{ needs.check.outputs.release_type == 'release' }}
           prerelease: ${{ needs.check.outputs.release_type == 'prerelease' }}
-          generateReleaseNotes: ${{ needs.check.outputs.release_type == 'release' }}
+          generateReleaseNotes: ${{ needs.check.outputs.release_type == 
+            'release' }}
           skipIfReleaseExists: false
           allowUpdates: true
           removeArtifacts: false
